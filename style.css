@@ -1,0 +1,177 @@
+/* --- CSS Variables for easy customization --- */
+:root {
+    --terminal-bg: #1c1c1c;
+    --terminal-fg: #00ff00; /* Bright green text */
+    --prompt-color: #50ff50;
+    --header-color: #555;
+    --button-bg: #333;
+    --button-hover-bg: #444;
+    --text-color: #f0f0f0;
+}
+
+body {
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    color: var(--text-color);
+}
+
+/* --- Terminal Window Container --- */
+.terminal-window {
+    width: 100%;
+    max-width: 800px;
+    background-color: var(--terminal-bg);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+/* --- Header/Title Bar --- */
+.terminal-header {
+    background-color: #383838;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    font-size: 0.9em;
+    color: var(--header-color);
+    border-bottom: 1px solid #444;
+}
+
+/* Traffic Lights (Window Controls) */
+.traffic-lights {
+    display: flex;
+    gap: 6px;
+    margin-right: auto;
+}
+
+.light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.light.red { background-color: #ff5f56; }
+.light.yellow { background-color: #ffbd2e; }
+.light.green { background-color: #27c93f; }
+
+/* --- Terminal Body Content --- */
+.terminal-body {
+    padding: 20px 25px;
+}
+
+.prompt {
+    color: var(--terminal-fg);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.prompt .path {
+    color: var(--prompt-color);
+    margin-right: 5px;
+}
+.blue {
+    color: #2B7FFF;
+}
+
+/* Typing Cursor Animation */
+.typing::after {
+    content: '_';
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.output h1 {
+    color: var(--text-color);
+    margin: 15px 0 10px 0;
+    font-size: 2em;
+}
+
+/* --- Badges/Tags --- */
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.badge {
+    background-color: #333;
+    color: #ccc;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    border: 1px solid #555;
+    transition: background-color 0.3s;
+}
+.badge:hover {
+    background-color: #444;
+}
+
+/* --- Connect Buttons Grid --- */
+.connect-section {
+    margin-top: 20px;
+}
+
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for desktop */
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.connect-button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    background-color: var(--button-bg);
+    color: var(--text-color);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.3s, transform 0.1s;
+    border: 1px solid #444;
+}
+
+.connect-button i {
+    font-size: 1.5em;
+    margin-right: 15px;
+    color: #f5f6f7; /* Bright green icons */
+}
+
+.connect-button:hover {
+    background-color: var(--button-hover-bg);
+    transform: translateY(-2px);
+}
+
+/* --- Footer --- */
+.terminal-footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.8em;
+    color: var(--header-color);
+    padding: 20px 0;
+    border-top: 1px solid #282828;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 600px) {
+    .buttons-grid {
+        grid-template-columns: 1fr; /* Stack buttons vertically on small screens */
+    }
+    .terminal-body {
+        padding: 15px;
+    }
+    .output h1 {
+        font-size: 1.5em;
+    }
+}
